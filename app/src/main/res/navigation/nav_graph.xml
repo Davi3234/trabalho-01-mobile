@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.studyflow.ui.dashboard.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/action_dashboard_to_sessaoAtiva"
+            app:destination="@id/sessaoAtivaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/planosFragment"
+        android:name="com.studyflow.ui.planos.PlanosFragment"
+        android:label="Planos"
+        tools:layout="@layout/fragment_planos">
+        <action
+            android:id="@+id/action_planos_to_novoPlano"
+            app:destination="@id/novoPlanoFragment" />
+        <action
+            android:id="@+id/action_planos_to_detalhePlano"
+            app:destination="@id/detalhePlanoFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/novoPlanoFragment"
+        android:name="com.studyflow.ui.planos.NovoPlanoFragment"
+        android:label="Novo Plano"
+        tools:layout="@layout/fragment_novo_plano" />
+
+    <fragment
+        android:id="@+id/detalhePlanoFragment"
+        android:name="com.studyflow.ui.planos.DetalhePlanoFragment"
+        android:label="Detalhe do Plano"
+        tools:layout="@layout/fragment_detalhe_plano">
+        <argument
+            android:name="planoId"
+            app:argType="long"
+            android:defaultValue="-1L" />
+        <action
+            android:id="@+id/action_detalhePlano_to_sessaoAtiva"
+            app:destination="@id/sessaoAtivaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/sessoesFragment"
+        android:name="com.studyflow.ui.sessoes.SessoesFragment"
+        android:label="Sessões"
+        tools:layout="@layout/fragment_sessoes">
+        <action
+            android:id="@+id/action_sessoes_to_sessaoAtiva"
+            app:destination="@id/sessaoAtivaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/sessaoAtivaFragment"
+        android:name="com.studyflow.ui.sessoes.SessaoAtivaFragment"
+        android:label="Sessão Ativa"
+        tools:layout="@layout/fragment_sessao_ativa">
+        <argument
+            android:name="sessaoId"
+            app:argType="long"
+            android:defaultValue="-1L" />
+        <action
+            android:id="@+id/action_sessaoAtiva_to_detalheSessao"
+            app:destination="@id/detalheSessaoFragment"
+            app:popUpTo="@id/sessoesFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historicoFragment"
+        android:name="com.studyflow.ui.historico.HistoricoFragment"
+        android:label="Histórico"
+        tools:layout="@layout/fragment_historico">
+        <action
+            android:id="@+id/action_historico_to_detalheSessao"
+            app:destination="@id/detalheSessaoFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detalheSessaoFragment"
+        android:name="com.studyflow.ui.historico.DetalheSessaoFragment"
+        android:label="Detalhes da Sessão"
+        tools:layout="@layout/fragment_detalhe_sessao">
+        <argument
+            android:name="sessaoId"
+            app:argType="long"
+            android:defaultValue="-1L" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/configuracoesFragment"
+        android:name="com.studyflow.ui.configuracoes.ConfiguracoesFragment"
+        android:label="Configurações"
+        tools:layout="@layout/fragment_configuracoes" />
+
+</navigation>

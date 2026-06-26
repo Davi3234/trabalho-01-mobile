@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">StudyFlow</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_planos">Planos</string>
+    <string name="nav_sessoes">Sessões</string>
+    <string name="nav_historico">Histórico</string>
+    <string name="menu_configuracoes">Configurações</string>
+</resources>

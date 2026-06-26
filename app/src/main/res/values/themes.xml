@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.StudyFlow" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Toolbar customizada via setSupportActionBar, não tema ActionBar nativo -->
+    </style>
+
+    <style name="Theme.StudyFlow" parent="Base.Theme.StudyFlow" />
+</resources>
